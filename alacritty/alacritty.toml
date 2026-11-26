@@ -1,64 +1,125 @@
-# Adaptation of colors from WezTerm to Alacritty in TOML format
+# Adaptation of WezTerm colors to Alacritty (Dark Theme)
 
-[[colors.indexed_colors]]
-color = "#ffa066"  # Additional color
-index = 16
+# Sakura Theme
+# [[colors.indexed_colors]]
+# index = 16
+# color = "#9e97d0" # ca: purple
+#
+# [[colors.indexed_colors]]
+# index = 17
+# color = "#c58ea7" # ia: pink
+#
+# [colors.bright]
+# black = "#3f3b3e"   # gr: dark gray
+# blue = "#665E7A"    # vb: dark blue
+# cyan = "#c58ea7"    # ia: cyan (pink)
+# green = "#878fb9"   # va: green (blue)
+# magenta = "#9e97d0" # ca: magenta
+# red = "#c58ea7"     # ia: red
+# white = "#c5a3a9"   # na: white
+# yellow = "#9e97d0"  # ca: yellow (purple)
+#
+# [colors.cursor]
+# cursor = "#9e97d0" # ca: purple
+# text = "#c5a3a9"   # na: text
+#
+# [colors.normal]
+# black = "#1c1a1c"   # bl: black background
+# blue = "#665E7A"    # vb: dark blue
+# cyan = "#c58ea7"    # ia: cyan (pink)
+# green = "#878fb9"   # va: green (blue)
+# magenta = "#9e97d0" # ca: magenta
+# red = "#c58ea7"     # ia: red
+# white = "#c5a3a9"   # na: light text
+# yellow = "#9e97d0"  # ca: yellow (purple)
+#
+# [colors.primary]
+# background = "#1c1a1c" # bl: background
+# foreground = "#786577" # na: text
+#
+# [colors.selection]
+# background = "#3f3b3e" # gr: gray
+# text = "#c5a3a9"       # na: text
 
-[[colors.indexed_colors]]
-color = "#ff5d62"  # Additional color
-index = 17
-
-[colors.bright]
-black = "#727169"   # Bright ANSI Black
-blue = "#7fb4ca"    # Bright ANSI Blue
-cyan = "#7aa89f"    # Bright ANSI Cyan
-green = "#98bb6c"   # Bright ANSI Green
-magenta = "#938aa9" # Bright ANSI Magenta
-red = "#e82424"     # Bright ANSI Red
-white = "#dcd7ba"   # Bright ANSI White
-yellow = "#e6c384"  # Bright ANSI Yellow
+# Kanagawa Dragon Theme Colors (igual que starship y zellij)
+[colors.primary]
+background = "#181616" # dragonBlack3
+foreground = "#C5C9C5" # dragonWhite
 
 [colors.cursor]
-cursor = "#c8c093"  # Cursor color
-text = "#c8c093"    # Cursor text color
-
-[colors.normal]
-black = "#090618"   # ANSI Black
-blue = "#7e9cd8"    # ANSI Blue
-cyan = "#6a9589"    # ANSI Cyan
-green = "#76946a"   # ANSI Green
-magenta = "#957fb8" # ANSI Magenta
-red = "#c34043"     # ANSI Red
-white = "#c8c093"   # ANSI White
-yellow = "#c0a36e"  # ANSI Yellow
-
-[colors.primary]
-background = "#181616"  # Background color
-foreground = "#dcd7ba"  # Foreground color
+cursor = "#C8C093" # oldWhite
+text = "#181616"   # dragonBlack3 (contrast for cursor)
 
 [colors.selection]
-background = "#2d4f67"  # Selection background color
-text = "#c8c093"        # Selection text color
+background = "#2D4F67" # waveBlue1
+text = "#C8C093"       # oldWhite
+
+[colors.normal]
+black = "#0D0C0C"   # dragonBlack0
+red = "#C4746E"     # dragonRed
+green = "#8A9A7B"   # dragonGreen2
+yellow = "#C4B28A"  # dragonYellow
+blue = "#8BA4B0"    # dragonBlue2
+magenta = "#A292A3" # dragonPink
+cyan = "#8EA4A2"    # dragonAqua
+white = "#C8C093"   # oldWhite
+
+[colors.bright]
+black = "#A6A69C"   # dragonGray
+red = "#E46876"     # waveRed
+green = "#87A987"   # dragonGreen
+yellow = "#E6C384"  # carpYellow
+blue = "#7FB4CA"    # springBlue
+magenta = "#938AA9" # springViolet1
+cyan = "#7AA89F"    # waveAqua2
+white = "#C5C9C5"   # dragonWhite
+
+[[colors.indexed_colors]]
+index = 16
+color = "#B6927B" # dragonOrange
+
+[[colors.indexed_colors]]
+index = 17
+color = "#B98D7B" # dragonOrange2
 
 [cursor]
 style = "Block"
 unfocused_hollow = true
 
 [font]
-size = 16
+    size = 10
 
-[font.normal]
-family = "IosevkaTerm NF"
+    [font.bold]
+        family = "FiraCode Nerd Font"
+        style  = "Bold"
+
+    [font.bold_italic]
+        family = "FiraCode Nerd Font"
+        style  = "Bold Italic"
+
+    [font.glyph_offset]
+        x = 0
+        y = 0
+
+    [font.italic]
+        family = "FiraCode Nerd Font"
+        style  = "Italic"
+
+    [font.normal]
+        family = "FiraCode Nerd Font"
+        style  = "Regular"
+
+    [font.offset]
+        x = 0
+        y = 0
 
 [window]
-option_as_alt = "Both"
 opacity = 0.96
 
 [env]
 TERM = "xterm-256color"
 
 # Uncomment for Windows
-[shell]
+[terminal.shell]
 program = "wsl.exe"
 args = ["--cd","~"]
-

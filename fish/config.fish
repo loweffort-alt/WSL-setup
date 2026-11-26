@@ -1,39 +1,60 @@
-if status is-interactive
-    # Commands to run in interactive sessions can go here
-    eval ( /home/linuxbrew/.linuxbrew/bin/brew shellenv )
-end
-
-# Estas lineas son para configrurar la instalación de ruby con fish
-
-set -gx PATH $HOME/.rbenv/bin $PATH
-if command -v rbenv >/dev/null
-    status --is-interactive; and source (rbenv init - | psub)
-end
-
-# Añadir directorios de bibliotecas y cabeceras para compilación
-set -x LDFLAGS -L/usr/local/opt/zlib/lib
-set -x CPPFLAGS -I/usr/local/opt/zlib/include
-
 # Configurar rutas de proyectos
 set -gx PROJECT_PATHS "$HOME/Projects" /mnt/d/Obsidian/
 
+# Editor por defecto (git commit, zellij, etc.)
+set -gx EDITOR nvim
+set -gx VISUAL nvim
+
 # Inicializar Homebrew
 if test -f /home/linuxbrew/.linuxbrew/bin/brew
-    eval (/home/linuxbrew/.linuxbrew/bin/brew shellenv)
+    /home/linuxbrew/.linuxbrew/bin/brew shellenv fish | source
 end
 
 # Alias Paths
 alias desktop="cd /mnt/c/Users/farfa/OneDrive/Escritorio"
+alias downloads="cd /mnt/c/Users/farfa/Downloads"
 alias diskD="cd /mnt/d/"
-alias open="explorer.exe $1"
-alias cpwd="pwd | xclip -sel clip"
-alias cfile="xclip -sel clip < $1"
 alias obsidian="/mnt/c/users/farfa/AppData/Local/Programs/obsidian/Obsidian.exe"
+
+# Abre archivos/carpetas/URLs con Windows (sin argumentos abre el directorio actual)
+function open --description 'Abrir con el explorador de Windows'
+    if test (count $argv) -eq 0
+        set argv .
+    end
+    for target in $argv
+        if string match -qr '^[a-zA-Z][a-zA-Z0-9+.-]*://' -- $target
+            explorer.exe $target
+        else if test -e $target
+            explorer.exe (wslpath -w $target)
+        else
+            echo "open: no existe '$target'" >&2
+            return 1
+        end
+    end
+    return 0 # explorer.exe siempre devuelve 1
+end
+
+# Copia al portapapeles de Windows (UTF-16 para que respete tildes y ñ)
+function __to_clipboard
+    iconv -f utf-8 -t utf-16le | clip.exe
+end
+
+function cpwd --description 'Copiar ruta actual al portapapeles'
+    printf '%s' (pwd) | __to_clipboard
+end
+
+function cfile --description 'Copiar contenido de un archivo al portapapeles'
+    if not test -f "$argv[1]"
+        echo "uso: cfile <archivo>" >&2
+        return 1
+    end
+    cat $argv[1] | __to_clipboard
+end
 
 # Alias NPM
 alias nrd="npm run dev"
 alias nrs="npm run start"
-alias ni="npm install $1"
+alias ni="npm install"
 
 # Alias fish
 alias cfish="nvim $HOME/.config/fish/config.fish"
@@ -98,3 +119,6 @@ set -g fish_pager_color_description $comment
 # Overrides
 set -g theme_newline_cursor yes
 set -g theme_display_date no
+
+# opencode
+fish_add_path /home/alex/.opencode/bin

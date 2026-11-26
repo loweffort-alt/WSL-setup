@@ -2,13 +2,14 @@ format = """\
 $username\
 $hostname\
 $gcloud\
-$character\
 ($directory)\
 $os\
 $git_branch\
+$git_status\
 $fill\
 
 $nodejs\
+$python\
 $rust\
 
 $golang\
@@ -25,11 +26,11 @@ $time\
 """
 
 
-# Disable the blank line at the beginning of the prompt
+# Blank line between prompts
 add_newline = true
 
 # Command timeout
-command_timeout = 3600000
+command_timeout = 1000
 
 # Kanagawa Dragon color and style settings
 palette = "kanagawa_dragon"
@@ -85,6 +86,14 @@ format = " took [ $duration]($style) "
 style = "bold fg:duration"
 min_time = 500
 
+
+[os]
+disabled = false
+format = "[$symbol]($style)"
+style = "fg:os"
+
+[os.symbols]
+Ubuntu = " "
 
 [git_branch]
 format = "-> [$symbol$branch]($style) "
